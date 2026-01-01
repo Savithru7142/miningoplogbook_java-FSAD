@@ -1,0 +1,31 @@
+<!DOCTYPE hibernate-configuration>
+<hibernate-configuration>
+  <session-factory>
+
+    <!-- Database Connection -->
+    <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+    <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/miningoplogbook?useSSL=false&amp;serverTimezone=Asia/Kolkata</property>
+    <property name="hibernate.connection.username">root</property>
+    <property name="hibernate.connection.password">Prasanna@7142</property>
+
+    <!-- Hibernate Dialect -->
+    <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+
+    <!-- SQL Logs in Console -->
+    <property name="hibernate.show_sql">true</property>
+    <property name="hibernate.format_sql">true</property>
+
+    <!-- Auto Schema Update (for development, allowed since no associations used) -->
+    <property name="hibernate.hbm2ddl.auto">update</property>
+
+    <!-- Entity Class Mappings (IDs only, no associations) -->
+    <mapping class="com.miningoplogbook.entity.Minesite"/>
+    <mapping class="com.miningoplogbook.entity.Equipment"/>
+    <mapping class="com.miningoplogbook.entity.Worker"/>
+    <mapping class="com.miningoplogbook.entity.ShiftLog"/>
+    <mapping class="com.miningoplogbook.entity.ProductionLog"/>
+    <mapping class="com.miningoplogbook.entity.EquipmentUsage"/>
+    <mapping class="com.miningoplogbook.entity.SafetyIncident"/>
+
+  </session-factory>
+</hibernate-configuration>
